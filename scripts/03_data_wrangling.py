@@ -13,7 +13,7 @@ print("\nmission outcomes:")
 for i, (k, v) in enumerate(outcomes.items()):
     print(i, k, v)
 
-bad = {k for k in outcomes.index if k.startswith("False") or k == "None None"}
+bad = {k for k in outcomes.index if k.startswith("False") or k.startswith("None")}
 print("\nunsuccessful landing outcomes:", sorted(bad))
 df["Class"] = df["Outcome"].map(lambda o: 0 if o in bad else 1)
 print("\nClass counts:")
