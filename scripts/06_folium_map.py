@@ -4,6 +4,8 @@ from folium.plugins import MarkerCluster, MousePosition
 from math import radians, sin, cos, asin, sqrt
 from common import fetch, OUT
 
+TILES = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"
+ATTR = "Tiles (c) Esri"
 df = pd.read_csv(fetch("spacex_launch_geo.csv"))
 print(df.columns.tolist(), df.shape)
 sites = df.groupby("Launch Site", as_index=False).first()[["Launch Site", "Lat", "Long"]]
@@ -11,7 +13,7 @@ print(sites.to_string(index=False))
 rate = df.groupby("Launch Site")["class"].agg(["mean", "count"])
 print("\nsuccess rate by site:\n", rate.round(3).to_string())
 
-m = folium.Map(location=[29.559684888503615, -95.0830971930759], zoom_start=4, tiles="CartoDB positron")
+m = folium.Map(location=[29.559684888503615, -95.0830971930759], zoom_start=4, tiles=TILES, attr=ATTR)
 for _, r in sites.iterrows():
     folium.Circle([r.Lat, r.Long], radius=1000, color="#d35400", fill=True).add_child(folium.Popup(r["Launch Site"])).add_to(m)
     folium.map.Marker([r.Lat, r.Long], icon=folium.features.DivIcon(
@@ -33,7 +35,7 @@ def hav(a, b, c, d):
 slc = sites[sites["Launch Site"] == "CCAFS SLC-40"].iloc[0]
 pts = {"Coastline": (28.56367, -80.56800), "Railway": (28.57206, -80.58528),
        "Highway": (28.56412, -80.57070), "Titusville (city)": (28.61200, -80.80700)}
-m2 = folium.Map(location=[slc.Lat, slc.Long], zoom_start=13, tiles="CartoDB positron")
+m2 = folium.Map(location=[slc.Lat, slc.Long], zoom_start=13, tiles=TILES, attr=ATTR)
 print("\nproximity of CCAFS SLC-40:")
 rows = []
 for name, (la, lo) in pts.items():
