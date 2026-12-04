@@ -9,7 +9,9 @@ df = df.rename(columns={"class": "class"})
 max_p, min_p = df["Payload Mass (kg)"].max(), df["Payload Mass (kg)"].min()
 sites = sorted(df["Launch Site"].unique())
 
-app = Dash(__name__)
+import os
+PREFIX = os.environ.get('DASH_PREFIX', '/')
+app = Dash(__name__, requests_pathname_prefix=PREFIX, routes_pathname_prefix='/')
 app.layout = html.Div([
     html.H1("SpaceX Launch Records Dashboard", style={"textAlign": "center", "fontSize": 36}),
     dcc.Dropdown(id="site-dropdown",
